@@ -1,5 +1,6 @@
+
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { addItem } from './CartSlice';
 import './ProductList.css';
 import CartItem from './CartItem';
@@ -10,6 +11,16 @@ function ProductList({ onHomeClick }) {
     const [addedToCart, setAddedToCart] = useState({});
 
     const dispatch = useDispatch();
+
+    // Get cart items from Redux store
+    const CartItems = useSelector(state => state.cart.items);
+
+    // Calculate total quantity of items in cart
+    const calculateTotalQuantity = () => {
+        return CartItems
+            ? CartItems.reduce((total, item) => total + item.quantity, 0)
+            : 0;
+    };
 
     const plantsArray = [
         {
@@ -44,7 +55,8 @@ function ProductList({ onHomeClick }) {
                     image: "https://cdn.pixabay.com/photo/2020/02/15/11/49/flower-4850729_1280.jpg",
                     description: "Easy to care for and effective at removing toxins.",
                     cost: "$17"
-                }, {
+                },
+                {
                     name: "Aloe Vera",
                     image: "https://cdn.pixabay.com/photo/2018/04/02/07/42/leaf-3283175_1280.jpg",
                     description: "Purifies the air and has healing properties for skin.",
@@ -92,7 +104,8 @@ function ProductList({ onHomeClick }) {
                     cost: "$22"
                 }
             ]
-        },{
+        },
+        {
             category: "Insect Repellent Plants",
             plants: [
                 {
@@ -261,6 +274,7 @@ function ProductList({ onHomeClick }) {
         setShowCart(false);
     };
 
+    // Add plant to Redux cart
     const handleAddToCart = (plant) => {
         dispatch(addItem(plant));
 
@@ -269,7 +283,6 @@ function ProductList({ onHomeClick }) {
             [plant.name]: true
         }));
     };
-
     return (
         <div>
             <div className="navbar" style={styleObj}>
@@ -318,6 +331,8 @@ function ProductList({ onHomeClick }) {
                                         strokeWidth="2"
                                     />
                                 </svg>
+
+                                <span>{calculateTotalQuantity()}</span>
                             </h1>
                         </a>
                     </div>

@@ -8,13 +8,14 @@ const CartItem = ({ onContinueShopping }) => {
     const cart = useSelector(state => state.cart.items);
     const dispatch = useDispatch();
 
-    // Calculate total amount for all products in the cart
+    // Calculate total amount of all items
     const calculateTotalAmount = () => {
         return cart.reduce((total, item) => {
-            return total + parseFloat(item.cost.replace('$', '')) * item.quantity;
+            return total + parseFloat(item.cost.substring(1)) * item.quantity;
         }, 0).toFixed(2);
     };
 
+    // Continue shopping
     const handleContinueShopping = (e) => {
         e.preventDefault();
         onContinueShopping(e);
@@ -35,6 +36,8 @@ const CartItem = ({ onContinueShopping }) => {
                 name: item.name,
                 amount: item.quantity - 1
             }));
+        } else {
+            dispatch(removeItem(item.name));
         }
     };
 
@@ -43,15 +46,21 @@ const CartItem = ({ onContinueShopping }) => {
         dispatch(removeItem(item.name));
     };
 
-    // Calculate total cost for an individual item
+    // Calculate subtotal for each item
     const calculateTotalCost = (item) => {
         return (
-            parseFloat(item.cost.replace('$', '')) * item.quantity
+            parseFloat(item.cost.substring(1)) * item.quantity
         ).toFixed(2);
+    };
+
+    // Checkout alert
+    const handleCheckoutShopping = (e) => {
+        alert('Functionality to be added for future reference');
     };
 
     return (
         <div className="cart-container">
+
             <h2 style={{ color: 'black' }}>
                 Total Cart Amount: ${calculateTotalAmount()}
             </h2>
@@ -59,6 +68,7 @@ const CartItem = ({ onContinueShopping }) => {
             <div>
                 {cart.map(item => (
                     <div className="cart-item" key={item.name}>
+
                         <img
                             className="cart-item-image"
                             src={item.image}
@@ -66,6 +76,7 @@ const CartItem = ({ onContinueShopping }) => {
                         />
 
                         <div className="cart-item-details">
+
                             <div className="cart-item-name">
                                 {item.name}
                             </div>
@@ -75,6 +86,7 @@ const CartItem = ({ onContinueShopping }) => {
                             </div>
 
                             <div className="cart-item-quantity">
+
                                 <button
                                     className="cart-item-button cart-item-button-dec"
                                     onClick={() => handleDecrement(item)}
@@ -92,6 +104,7 @@ const CartItem = ({ onContinueShopping }) => {
                                 >
                                     +
                                 </button>
+
                             </div>
 
                             <div className="cart-item-total">
@@ -104,6 +117,7 @@ const CartItem = ({ onContinueShopping }) => {
                             >
                                 Delete
                             </button>
+
                         </div>
                     </div>
                 ))}
@@ -115,6 +129,7 @@ const CartItem = ({ onContinueShopping }) => {
             ></div>
 
             <div className="continue_shopping_btn">
+
                 <button
                     className="get-started-button"
                     onClick={handleContinueShopping}
@@ -124,9 +139,13 @@ const CartItem = ({ onContinueShopping }) => {
 
                 <br />
 
-                <button className="get-started-button1">
+                <button
+                    className="get-started-button1"
+                    onClick={handleCheckoutShopping}
+                >
                     Checkout
                 </button>
+
             </div>
         </div>
     );
